@@ -78,10 +78,13 @@
 
 
     <div class="container mt-3 px-3 px-md-4">
-        <div class="card border-0 shadow-sm rounded-4 p-4 mb-3">
-            <h3 class="text-vinho fw-bold fs-5">
-                <span class="material-symbols-outlined align-middle">payments</span> Meu resumo do mês
-            </h3>
+        <details class="painelRecolhivel" id="resumoMes">
+            <summary class="painelRecolhivelCabecalho">
+                <span class="material-symbols-outlined painelRecolhivelIcone" aria-hidden="true">payments</span>
+                <span class="painelRecolhivelTitulo">Meu resumo do mês</span>
+                <span class="material-symbols-outlined painelRecolhivelSeta" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="painelRecolhivelConteudo">
             <p class="mb-1">Vendas recebidas: <strong><?= (int) ($vendasMes ?? 0) ?></strong></p>
             <p class="fs-4 fw-bold text-vinho mb-2">R$ <?= number_format($faturamentoMes ?? 0, 2, ',', '.') ?></p>
             <div class="border-top pt-3 mt-3">
@@ -115,12 +118,16 @@
                 </div>
             </details>
             <script src="<?= base_url('js/ouvirResumo.js') ?>" defer></script>
-        </div>
+            </div>
+        </details>
 
-        <div class="card border-0 shadow-sm rounded-4 p-4 mb-3">
-            <h3 class="text-vinho fw-bold fs-5">
-                <span class="material-symbols-outlined align-middle">add_circle</span> Registrar venda realizada
-            </h3>
+        <details class="painelRecolhivel" id="registrarVenda">
+            <summary class="painelRecolhivelCabecalho">
+                <span class="material-symbols-outlined painelRecolhivelIcone" aria-hidden="true">add_circle</span>
+                <span class="painelRecolhivelTitulo">Registrar venda realizada</span>
+                <span class="material-symbols-outlined painelRecolhivelSeta" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="painelRecolhivelConteudo">
             <p class="text-fendi">Vendeu uma peça fora do site? Registre aqui em dois campos.</p>
             <form action="<?= base_url('artesa/vendas/criar') ?>" method="post" class="row g-3 align-items-end">
                 <?= csrf_field() ?>
@@ -140,20 +147,29 @@
                     </button>
                 </div>
             </form>
-        </div>
-    </div>
+            </div>
+        </details>
 
-	<?php
-	$metaVendas = 10;
-	$progresso = min(100, ($totalPedidos / $metaVendas) * 100);
-	$atingiuMeta = $totalPedidos >= $metaVendas;
-	?>
-	<div class="container mt-2 mb-2 px-3 px-md-4">
-		<div class="card border-0 shadow-sm rounded-4 p-3 mb-3">
-			<h5 class="text-vinho fw-bold mb-2">
-				<span class="material-symbols-outlined align-middle me-1">local_fire_department</span>
-				Termômetro de Sucesso
-			</h5>
+        <?php
+        $metaVendas = 10;
+        $progresso = min(100, ($totalPedidos / $metaVendas) * 100);
+        $atingiuMeta = $totalPedidos >= $metaVendas;
+        ?>
+        <details class="painelRecolhivel <?= $atingiuMeta ? 'painelMetaAtingida' : '' ?>" id="termometroSucesso">
+            <summary class="painelRecolhivelCabecalho">
+                <span class="material-symbols-outlined painelRecolhivelIcone" aria-hidden="true">local_fire_department</span>
+                <span class="painelRecolhivelTitulo">
+                    Termômetro de Sucesso
+                    <?php if ($atingiuMeta): ?>
+                        <span class="painelMetaAviso">
+                            <span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span>
+                            Parabéns! Meta atingida
+                        </span>
+                    <?php endif; ?>
+                </span>
+                <span class="material-symbols-outlined painelRecolhivelSeta" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="painelRecolhivelConteudo">
 			<p class="text-fendi small mb-2">Acompanhe seu crescimento! Nossa primeira meta é de <?= $metaVendas ?> vendas recebidas.</p>
 			
 			<div class="progress" style="height: 25px; border-radius: 20px; background-color: #f1ede1;">
@@ -179,8 +195,9 @@
 				</div>
 			</div>
 			<?php endif; ?>
-		</div>
-	</div>
+            </div>
+        </details>
+    </div>
 
 <main class="flex-grow-1">
 		<div class="areaAcoesPrincipais mt-4 px-3">
@@ -269,11 +286,11 @@
 	</main>
 
 <footer class="rodapeAjudante">
-		<a href="<?= base_url('artesa/apoio') ?>" id="linkAcessoAjudante" class="linkAjudanteCard" aria-label="Ir para configurações da conta e área do ajudante">
+		<a href="<?= base_url('artesa/apoio') ?>" id="linkAcessoAjudante" class="linkAjudanteCard" aria-label="Acessar informações avançadas">
 			<span class="material-symbols-outlined linkAjudanteCardIcone">settings</span>
 			<span class="linkAjudanteCardTexto">
-				Configurações da Minha Conta
-				<small>Ajudante: altere dados, fotos e configurações</small>
+				Informações Avançadas
+				<small>Relatórios, preços e configurações da conta</small>
 			</span>
 			<span class="material-symbols-outlined" style="color:#b5a89e; font-size:1.1em;">chevron_right</span>
 		</a>

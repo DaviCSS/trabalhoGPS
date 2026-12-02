@@ -4,8 +4,8 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Área de apoio e configurações da conta de artesã no Crochettei — acesso do ajudante.">
-	<title>Crochettei — Configurações da Conta</title>
+	<meta name="description" content="Informações avançadas e configurações da conta da artesã no Crochettei.">
+	<title>Crochettei — Informações Avançadas</title>
 
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,7 +319,7 @@
 		</div>
 	</header>
 
-	<div class="bannerApoioArtesa" role="region" aria-label="Área de apoio e configurações da conta">
+	<div class="bannerApoioArtesa" role="region" aria-label="Informações avançadas da artesã">
 		<div class="bannerApoioContainer">
 
 			<div class="bannerApoioTopo">
@@ -328,7 +328,7 @@
 						<span class="material-symbols-outlined">settings</span>
 					</div>
 					<div class="bannerApoioTitulo">
-						<h1>Área do Ajudante</h1>
+						<h1>Informações Avançadas</h1>
 						<p>Configurações da conta de <strong style="color: #FDFBF7;"><?= esc($usuario->nome) ?></strong></p>
 					</div>
 				</div>
@@ -342,8 +342,8 @@
 			<div class="bannerApoioAviso" role="note">
 				<span class="material-symbols-outlined">info</span>
 				<p>
-					Esta área é para o <strong style="color: #FDFBF7;">ajudante técnico</strong> da artesã (filho, neto ou familiar).
-					Aqui ficam as configurações da conta dela.
+					Aqui você encontra relatórios detalhados e configurações da sua conta.
+					Se precisar, peça ajuda a alguém de confiança.
 				</p>
 			</div>
 

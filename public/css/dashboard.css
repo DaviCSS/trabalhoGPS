@@ -477,3 +477,88 @@
 	font-weight: 500;
 	color: #7e6f67;
 }
+/* Seções recolhíveis do painel: simples, independentes e sem JavaScript. */
+.painelRecolhivel {
+    background: #fff;
+    border: 1px solid #e0d5cf;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(43, 31, 26, 0.06);
+}
+
+.painelRecolhivel > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+    padding: 14px 16px;
+    color: #70202a;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 13px;
+}
+
+.painelRecolhivel > summary::-webkit-details-marker {
+    display: none;
+}
+
+.painelRecolhivelIcone {
+    flex-shrink: 0;
+    font-size: 1.5rem;
+}
+
+.painelRecolhivelTitulo {
+    flex: 1;
+    min-width: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.painelRecolhivelSeta {
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+}
+
+.painelRecolhivel[open] > summary .painelRecolhivelSeta {
+    transform: rotate(180deg);
+}
+
+.painelRecolhivelConteudo {
+    padding: 16px;
+    border-top: 1px solid #e0d5cf;
+}
+
+.painelMetaAtingida {
+    border: 2px solid #a87919;
+    background: #fff8e4;
+}
+
+.painelMetaAviso {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    margin-top: 5px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: #f9e8b2;
+    color: #614400;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.painelMetaAviso .material-symbols-outlined {
+    font-size: 1.1rem;
+}
+
+.painelMetaAtingida .painelRecolhivelConteudo {
+    background: #fff;
+    border-radius: 0 0 12px 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .painelRecolhivelSeta {
+        transition: none;
+    }
+}

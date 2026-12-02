@@ -134,7 +134,7 @@ Este módulo acrescenta o painel de receitas e cadastro rápido de vendas, cobra
 
 ### Cadastro e edição da chave Pix
 
-Acesse **Configurações da Minha Conta > Configurações de Recebimento Pix** no painel da artesã.
+Acesse **Informações Avançadas > Configurações de Recebimento Pix** no painel da artesã.
 
 No campo **Chave Pix**, digite a chave que já está cadastrada no seu banco, respeitando o tipo:
 
@@ -180,7 +180,7 @@ Para testar a estrutura do Pix, execute `vendor/bin/phpunit tests/unit/PixServic
 
 **PBI-04 — Alerta preventivo do Pix:** nos pedidos Pix pendentes, a artesã recebe uma orientação em destaque para conferir o recebimento diretamente no aplicativo bancário. Antes de confirmar o pagamento, precisa marcar a caixa de verificação. O servidor também valida esse campo. O mesmo cuidado foi aplicado ao administrador.
 
-**PBI-12 — Suporte via WhatsApp:** a artesã tem um botão "Preciso de Ajuda" no painel e um atalho em Configurações da Minha Conta. Ambos usam o contato configurado e abrem uma conversa com mensagem pronta.
+**PBI-12 — Suporte via WhatsApp:** a artesã tem um botão "Preciso de Ajuda" no painel e um atalho em Informações Avançadas. Ambos usam o contato configurado e abrem uma conversa com mensagem pronta.
 
 ### Configurar o suporte
 
@@ -195,7 +195,7 @@ O número usado pelo botão **Preciso de Ajuda** é lido da variável `CROCHETTE
    ```
 
 4. Salve o arquivo. Se estiver usando `php spark serve`, reinicie o servidor para garantir que a alteração seja carregada.
-5. Entre com uma conta de artesã e clique em **Preciso de Ajuda**, no painel, ou acesse **Configurações da Minha Conta > Precisa de Ajuda?**. Confira se o WhatsApp abre para o número correto com a mensagem preenchida.
+5. Entre com uma conta de artesã e clique em **Preciso de Ajuda**, no painel, ou acesse **Informações Avançadas > Precisa de Ajuda?**. Confira se o WhatsApp abre para o número correto com a mensagem preenchida.
 
 **Formato obrigatório:** código do Brasil (`55`) + DDD (2 dígitos) + telefone (8 ou 9 dígitos), **somente números**. Não utilize `+`, espaços, traços ou parênteses. O exemplo `5527999991234` não é um contato real de suporte.
 
@@ -218,7 +218,7 @@ Esses dois PBIs não exigem nova migration.
 ## Último incremento — precificação e acessibilidade
 
 - **PBIs 05 e 06:** no passo Nome e Preço, abra a ajuda opcional para informar o custo total dos materiais e as horas de trabalho por peça. A sugestão usa o valor da hora e a margem de referência. O preço só é preenchido ao clicar em **Usar preço sugerido** e continua editável. É possível cadastrar e editar sem informar os custos.
-- **Configurações da Minha Conta > Configurações de preços:** valores iniciais de R$ 15 por hora e 30% de margem, personalizáveis por artesã. São referências ilustrativas, não regras obrigatórias. Custo = material + horas × valor da hora; preço sugerido = custo ÷ (1 − margem/100). Exemplo: R$ 25 de material e 3 horas a R$ 15 resultam em custo de R$ 70 e sugestão de R$ 100 com margem de 30%.
+- **Informações Avançadas > Configurações de preços:** valores iniciais de R$ 15 por hora e 30% de margem, personalizáveis por artesã. São referências ilustrativas, não regras obrigatórias. Custo = material + horas × valor da hora; preço sugerido = custo ÷ (1 − margem/100). Exemplo: R$ 25 de material e 3 horas a R$ 15 resultam em custo de R$ 70 e sugestão de R$ 100 com margem de 30%.
 - **PBI 13:** contraste, foco de teclado, campos legíveis e áreas de toque ampliadas nas telas da artesã, preservando a identidade visual.
 - **PBI 16:** gráfico de barras dos últimos seis meses, recolhido por padrão no painel; os valores são apresentados em texto e não exigem biblioteca externa.
 - **PBI 17:** botão de leitura do resumo financeiro em português com a síntese de voz do navegador; depende do suporte do navegador/dispositivo. Não é acionado automaticamente.
@@ -245,3 +245,7 @@ Verificação manual:
 4. Registre uma venda avulsa e confirme um Pix pendente; confira os resumos, o filtro de hoje e o gráfico.
 5. Teste leitura em voz alta, foco por teclado, contraste e navegação em celular.
 6. Confira o comparativo de rentabilidade, incluindo uma peça sem custos e outra com preço inferior ao custo.
+
+### Painel inicial simplificado
+
+As seções **Meu resumo do mês**, **Registrar venda realizada** e **Termômetro de Sucesso** iniciam fechadas e podem ser abertas individualmente. Ao atingir a meta existente de dez vendas recebidas, o termômetro exibe um destaque dourado e o aviso **Parabéns! Meta atingida**, mesmo fechado. A lógica de formalização não foi alterada. A antiga área de configurações foi renomeada para **Informações Avançadas**.
