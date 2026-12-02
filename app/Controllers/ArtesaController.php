@@ -12,6 +12,7 @@ use App\Models\PagamentoModel;
 use App\Models\VendaAvulsaModel;
 use App\Services\FinanceiroService;
 use App\Services\PixService;
+use App\Services\PrecificacaoService;
 use App\Services\SuporteWhatsAppService;
 use App\UseCases\CadastrarProdutoUseCase;
 use App\UseCases\EditarProdutoUseCase;
@@ -54,6 +55,7 @@ class ArtesaController extends Controller
                 'email' => session()->get('user_email'),
             ],
             'artesao' => (new ArtesaoModel())->find($id_artesao),
+            'produtos' => (new ProdutoModel())->listarPorArtesa($id_artesao),
             'linkSuporte' => (new SuporteWhatsAppService())->gerarLink((string) env('CROCHETTEI_SUPORTE_WHATSAPP', '')),
         ]);
     }
@@ -70,7 +72,10 @@ class ArtesaController extends Controller
     {
         $categorias = (new CategoriaModel())->listarParaDropdown();
 
-        return view('artesa/cadastro_produto', ['categorias' => $categorias]);
+        return view('artesa/cadastro_produto', [
+            'categorias' => $categorias,
+            'artesao' => (new ArtesaoModel())->find((int) session()->get('user_perfil_id')),
+        ]);
     }
 
     // Trata a foto enviada e salva o novo produto na loja
@@ -90,6 +95,7 @@ class ArtesaController extends Controller
         ];
 
         try {
+            $dados = array_merge($dados, $this->dadosDeCusto());
             $useCase = new CadastrarProdutoUseCase(new ProdutoModel());
             $useCase->executar($dados, $id_artesao, $imagem);
 
@@ -98,7 +104,7 @@ class ArtesaController extends Controller
 
         } catch (\RuntimeException $e) {
             session()->setFlashdata('erro', $e->getMessage());
-            return redirect()->to('/artesa/produtos/criar');
+            return redirect()->to('/artesa/produtos/criar')->withInput();
         }
     }
 
@@ -119,6 +125,7 @@ class ArtesaController extends Controller
         return view('artesa/editar_produto', [
             'produto'    => $produto,
             'categorias' => $categorias,
+            'artesao' => (new ArtesaoModel())->find($id_artesao),
         ]);
     }
 
@@ -139,6 +146,7 @@ class ArtesaController extends Controller
         ];
 
         try {
+            $dados = array_merge($dados, $this->dadosDeCusto());
             $useCase = new EditarProdutoUseCase(new ProdutoModel());
             $useCase->executar($id, $dados, $id_artesao, $imagem);
 
@@ -147,8 +155,42 @@ class ArtesaController extends Controller
 
         } catch (\RuntimeException $e) {
             session()->setFlashdata('erro', $e->getMessage());
-            return redirect()->to("/artesa/produtos/editar/{$id}");
+            return redirect()->to("/artesa/produtos/editar/{$id}")->withInput();
         }
+    }
+
+    // Os dois dados de custo são opcionais e não alteram o preço escolhido.
+    private function dadosDeCusto(): array
+    {
+        $servico = new PrecificacaoService();
+
+        return [
+            'custo_material' => $servico->validarNumero($this->request->getPost('custo_material'), 'custo dos materiais', 99999999.99, true),
+            'horas_trabalhadas' => $servico->validarNumero($this->request->getPost('horas_trabalhadas'), 'horas trabalhadas', 999999.99, true),
+        ];
+    }
+
+    public function salvarPrecificacao()
+    {
+        $id_artesao = (int) session()->get('user_perfil_id');
+        $servico = new PrecificacaoService();
+
+        try {
+            $valorHora = $servico->validarNumero($this->request->getPost('valor_hora'), 'valor da hora', 99999999.99);
+            $margem = $servico->validarNumero($this->request->getPost('margem_lucro'), 'margem de lucro', 99.99);
+
+            $salvo = (new ArtesaoModel())->update($id_artesao, [
+                'valor_hora' => $valorHora,
+                'margem_lucro' => $margem,
+            ]);
+
+            session()->setFlashdata($salvo ? 'sucesso' : 'erro',
+                $salvo ? 'Valores de referência salvos! Os preços já cadastrados não foram alterados.' : 'Não foi possível salvar os valores.');
+        } catch (\RuntimeException $e) {
+            session()->setFlashdata('erro', $e->getMessage());
+        }
+
+        return redirect()->to('/artesa/apoio#precificacao');
     }
 
     // Remove o produto da vitrine

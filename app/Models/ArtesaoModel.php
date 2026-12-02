@@ -18,6 +18,8 @@ class ArtesaoModel extends Model
         'portfolio',
         'chave_pix',
         'cidade_pix',
+        'valor_hora',
+        'margem_lucro',
     ];
 
     protected $useTimestamps = false;

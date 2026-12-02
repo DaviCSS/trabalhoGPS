@@ -143,6 +143,8 @@
 				<input type="number" id="precoProduto" name="preco" class="inputGigante mb-4"
 					placeholder="Ex.: 120,00" step="0.01" min="0.01" required inputmode="decimal" value="<?= old('preco') ?>">
 
+				<?= view('artesa/precificacao', ['artesao' => $artesao]) ?>
+
 				<label class="labelGigante" for="tipoProduto">
 					Tipo de Produto
 					<span class="badgeObrigatorioProduto">Obrigatório</span>
@@ -302,7 +304,8 @@
 					for (let i = 0; i < campos.length; i++) {
 						if (!campos[i].checkValidity()) {
 							valido = false;
-							campos[i].value = ''; // apaga apenas o que está incorreto
+							// Mantém os dados para que a artesã possa corrigi-los.
+							if (campos[i].closest('details')) campos[i].closest('details').open = true;
 							if (campos[i].type === 'file') {
 								const erro = document.getElementById('erroFoto');
 								if (erro) erro.style.display = 'block';

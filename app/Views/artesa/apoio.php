@@ -485,6 +485,57 @@
             </p>
         </div>
 
+        <h2 class="secaoApoioTitulo" id="precificacao">Configurações de preços</h2>
+        <div class="card p-4 mb-4">
+            <p>Estes valores são referências para calcular sugestões de preço. Cada artesã pode definir os seus. Alterá-los não muda o preço das peças já cadastradas.</p>
+            <form action="<?= base_url('artesa/precificacao/salvar') ?>" method="post">
+                <?= csrf_field() ?>
+                <label for="valorHora" class="form-label fw-bold">Quanto vale uma hora do seu trabalho? (R$)</label>
+                <input id="valorHora" name="valor_hora" type="number" min="0" max="99999999.99" step="0.01"
+                    class="form-control form-control-lg mb-3" value="<?= esc((string) ($artesao->valor_hora ?? 15), 'attr') ?>" required>
+                <label for="margemLucro" class="form-label fw-bold">Margem de lucro desejada (%)</label>
+                <input id="margemLucro" name="margem_lucro" type="number" min="0" max="99.99" step="0.01"
+                    class="form-control form-control-lg" value="<?= esc((string) ($artesao->margem_lucro ?? 30), 'attr') ?>" required>
+                <p class="mt-2">É a parte do preço final que deve sobrar depois de pagar o material e o trabalho. Ex.: 30% de R$ 100 são R$ 30.</p>
+                <button type="submit" class="btn btn-lg btnPreco" style="background:#8c2c36;color:#fff">Salvar valores de referência</button>
+            </form>
+        </div>
+
+        <h2 class="secaoApoioTitulo">Rentabilidade das peças</h2>
+        <div class="card p-3 mb-4">
+            <p>Estimativa por peça com os custos informados e o valor da hora atual. Não inclui frete nem outras despesas e não representa lucro de vendas já realizadas.</p>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead><tr><th scope="col">Peça</th><th scope="col">Preço</th><th scope="col">Custo</th><th scope="col">Lucro estimado</th></tr></thead>
+                    <tbody>
+                    <?php foreach ($produtos as $peca): ?>
+                        <tr>
+                            <td><a class="text-vinho" href="<?= base_url('artesa/produtos/editar/' . (int) $peca->id) ?>"><?= esc($peca->nome) ?></a></td>
+                            <td>R$ <?= number_format((float) $peca->preco, 2, ',', '.') ?></td>
+                            <?php if ($peca->custo_material !== null && $peca->horas_trabalhadas !== null): ?>
+                                <?php
+                                $calculo = (new \App\Services\PrecificacaoService())->calcular((float) $peca->custo_material, (float) $peca->horas_trabalhadas, (float) ($artesao->valor_hora ?? 15), (float) ($artesao->margem_lucro ?? 30));
+                                $lucro = (float) $peca->preco - $calculo['custo'];
+                                ?>
+                                <td>R$ <?= number_format($calculo['custo'], 2, ',', '.') ?></td>
+                                <td class="fw-bold <?= $lucro < 0 ? 'text-danger' : 'text-success' ?>">R$ <?= number_format($lucro, 2, ',', '.') ?><?= $lucro < 0 ? ' (prejuízo estimado)' : '' ?></td>
+                            <?php else: ?>
+                                <td colspan="2">Custos não informados</td>
+                            <?php endif; ?>
+                        </tr>
+                    <?php endforeach; ?>
+                    <?php if (empty($produtos)): ?><tr><td colspan="4">Nenhuma peça cadastrada.</td></tr><?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <h2 class="secaoApoioTitulo">Carteira Nacional do Artesão</h2>
+        <div class="card p-4 mb-4">
+            <p>A carteira reconhece a atividade artesanal e pode facilitar a participação em feiras e ações de capacitação. A emissão é gratuita e depende de cadastro e avaliação da produção.</p>
+            <a class="btn btn-lg btnPreco" style="background:#8c2c36;color:#fff" href="https://www.gov.br/pt-br/servicos/obter-carteira-nacional-do-artesao-sistema-de-informacoes-cadastrais-do-artesanato-brasileiro-sicab" target="_blank" rel="noopener noreferrer">Veja como solicitar no Gov.br</a>
+        </div>
+
 		<h2 class="secaoApoioTitulo">Perfil da Artesã</h2>
 
 		<div class="cardConfig">

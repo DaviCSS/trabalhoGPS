@@ -23,6 +23,8 @@ class ProdutoModel extends Model
         'nome',
         'descricao',
         'preco',
+        'custo_material',
+        'horas_trabalhadas',
         'prazo_confeccao',
         'estoque',
         'tipo',

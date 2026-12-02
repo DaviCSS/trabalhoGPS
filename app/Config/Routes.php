@@ -64,6 +64,7 @@ $routes->group('/artesa', ['filter' => 'artesa'], static function ($routes) {
     $routes->get('relatorio/exportar', 'ArtesaController::exportarRelatorio');
     $routes->post('vendas/criar', 'ArtesaController::registrarVenda');
     $routes->post('pix/salvar', 'ArtesaController::salvarChavePix');
+    $routes->post('precificacao/salvar', 'ArtesaController::salvarPrecificacao');
 
     $routes->get( 'produtos',               'ArtesaController::listarProdutos');
     $routes->get( 'produtos/criar',         'ArtesaController::exibirFormCriacao');

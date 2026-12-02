@@ -24,6 +24,8 @@ class Produto extends Entity
         'nome'            => null,
         'descricao'       => null,
         'preco'           => null,
+        'custo_material' => null,
+        'horas_trabalhadas' => null,
         'prazo_confeccao' => null,
         'estoque'         => 0,
         'tipo'            => 'pronta_entrega',

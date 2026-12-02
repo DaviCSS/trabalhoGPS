@@ -88,7 +88,7 @@
 				<div class="row g-3">
 					<div class="col-6">
 						<label class="labelGigante" for="precoProduto">Preço (R$) <span class="badgeObrigatorioProduto">Obrigatório</span></label>
-						<input type="number" id="precoProduto" name="preco" class="inputGigante" value="<?= $produto->preco ?>" step="0.01" min="0" required>
+						<input type="number" id="precoProduto" name="preco" class="inputGigante" value="<?= $produto->preco ?>" step="0.01" min="0.01" required>
 					</div>
 					<div class="col-6">
 						<label class="labelGigante" for="tipoProduto">Tipo <span class="badgeObrigatorioProduto">Obrigatório</span></label>
@@ -99,6 +99,8 @@
 						</select>
 					</div>
 				</div>
+
+				<?= view('artesa/precificacao', ['artesao' => $artesao, 'produto' => $produto]) ?>
 
 				<div class="row g-3 mt-2">
 					<div class="col-6" id="containerEstoque" style="display:none;">
