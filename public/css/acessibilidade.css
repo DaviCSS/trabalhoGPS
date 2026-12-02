@@ -308,3 +308,127 @@
 .a11y-skip-link:focus {
     top: 0;
 }
+
+/* Último incremento: melhorias permanentes nas telas da artesã.
+   Mantém a identidade visual e evita afetar catálogo e checkout do cliente. */
+.modulo-inclusivo {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+.modulo-inclusivo .card .text-fendi,
+.modulo-inclusivo .card .small,
+.modulo-inclusivo .form-text,
+.modulo-inclusivo .wizardDescPasso,
+.modulo-inclusivo .cardConfigTexto span,
+.modulo-inclusivo .metricaRotulo {
+    color: #51413a !important;
+}
+.modulo-inclusivo .card .small,
+.modulo-inclusivo .form-text,
+.modulo-inclusivo .cardConfigTexto span {
+    font-size: 1rem;
+}
+.modulo-inclusivo .btn,
+.modulo-inclusivo .inputGigante,
+.modulo-inclusivo .form-control,
+.modulo-inclusivo .form-select,
+.modulo-inclusivo .btnAcao,
+.modulo-inclusivo .linkConfigItem,
+.modulo-inclusivo .btnWizardProximo,
+.modulo-inclusivo .btnWizardVoltar,
+.modulo-inclusivo .btnPublicar,
+.modulo-inclusivo .navBar button {
+    min-height: 48px;
+}
+.modulo-inclusivo .btn,
+.modulo-inclusivo .linkConfigItem {
+    font-size: 1rem;
+    font-weight: 600;
+}
+.modulo-inclusivo .linkConfigItem {
+    display: inline-flex;
+    align-items: center;
+}
+.modulo-inclusivo a:focus-visible,
+.modulo-inclusivo button:focus-visible,
+.modulo-inclusivo input:focus-visible,
+.modulo-inclusivo select:focus-visible,
+.modulo-inclusivo textarea:focus-visible,
+.modulo-inclusivo summary:focus-visible {
+    outline: 3px solid #1b4e87 !important;
+    outline-offset: 3px;
+}
+.modulo-inclusivo .card a:not(.btn):not(.btnAcaoPrincipal),
+.modulo-inclusivo .table a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.modulo-inclusivo .form-control,
+.modulo-inclusivo .inputGigante,
+.modulo-inclusivo .form-select {
+    border-color: #76645c;
+}
+.modulo-inclusivo input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+}
+.modulo-inclusivo .btnPreco {
+    background-color: #8c2c36;
+    color: #fff;
+    border: 2px solid #8c2c36;
+    white-space: normal;
+}
+.modulo-inclusivo .btnPreco:hover,
+.modulo-inclusivo .btnPreco:focus {
+    background-color: #70202a;
+    color: #fff;
+}
+.modulo-inclusivo .btnPreco:disabled {
+    background-color: #e3dfdc !important;
+    color: #51413a !important;
+    border-color: #76645c;
+    opacity: 1;
+}
+.ajudaPreco {
+    border: 2px solid #8c2c36 !important;
+    border-radius: 12px;
+    background: #fff;
+    color: #2b1f1a;
+}
+.ajudaPreco summary {
+    padding: 12px 16px;
+    min-height: 48px;
+    font-weight: 700;
+    color: #70202a;
+    cursor: pointer;
+}
+.resumoPreco {
+    padding: 12px;
+    background: #f5efec;
+    border-radius: 8px;
+    color: #2b1f1a;
+    font-weight: 600;
+}
+.barraVendas {
+    height: 20px;
+    border-radius: 5px;
+    background: #e9e0db;
+    overflow: hidden;
+}
+.barraVendas > div {
+    height: 100%;
+    background: #8c2c36;
+}
+@media (max-width: 575px) {
+    .modulo-inclusivo .cardConfigItem {
+        flex-wrap: wrap;
+    }
+    .modulo-inclusivo .cardConfigAcao {
+        margin-left: auto;
+    }
+    .modulo-inclusivo .inputGigante {
+        min-width: 0;
+        width: 100%;
+    }
+}

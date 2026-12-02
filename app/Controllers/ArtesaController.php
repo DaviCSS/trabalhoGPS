@@ -28,6 +28,8 @@ class ArtesaController extends Controller
         $financeiro   = new FinanceiroService();
         $total        = $financeiro->consultar($id_artesao, 'total');
         $mes          = $financeiro->consultar($id_artesao, 'mes_atual');
+        $hoje         = $financeiro->consultar($id_artesao, 'hoje');
+        $grafico      = $financeiro->resumoMensal($total['registros']);
 
         return view('artesa/dashboard', [
             'usuario'          => (object) [
@@ -39,6 +41,9 @@ class ArtesaController extends Controller
             'totalFaturado'    => $total['totalRecebido'],
             'faturamentoMes'   => $mes['totalRecebido'],
             'vendasMes'        => $mes['totalVendas'],
+            'recebidoHoje'     => $hoje['totalRecebido'],
+            'vendasHoje'       => $hoje['totalVendas'],
+            'graficoVendas'    => $grafico,
             'pedidosPendentes' => $total['pendentes'],
             'pedidosEntregues' => $total['entregues'],
             'linkSuporte' => (new SuporteWhatsAppService())->gerarLink((string) env('CROCHETTEI_SUPORTE_WHATSAPP', '')),

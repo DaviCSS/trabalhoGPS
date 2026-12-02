@@ -302,9 +302,10 @@
 			}
 		}
 	</style>
+    <link rel="stylesheet" href="<?= base_url('css/acessibilidade.css') ?>">
 </head>
 
-<body class="paginaApoioArtesa">
+<body class="paginaApoioArtesa modulo-inclusivo">
 
 	<header class="navBar">
 		<div class="logo">

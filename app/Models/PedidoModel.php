@@ -85,7 +85,8 @@ class PedidoModel extends Model
                 u_cliente.nome AS cliente_nome,
                 u_cliente.telefone AS cliente_telefone,
                 e.logradouro, e.numero, e.bairro, e.cidade, e.estado, e.cep,
-                pg.status AS status_pagamento, pg.metodo AS metodo_pagamento, pg.id_pagamento, pg.pix_copia_cola
+                pg.status AS status_pagamento, pg.metodo AS metodo_pagamento, pg.id_pagamento, pg.pix_copia_cola,
+                pg.recebido_em AS recebido_em, pg.updated_at AS pagamento_atualizado_em
             ')
             ->join('clientes cl',   'cl.id_cliente = pe.id_cliente',    'left')
             ->join('usuarios u_cliente', 'u_cliente.id_usuario = cl.id_usuario', 'left')

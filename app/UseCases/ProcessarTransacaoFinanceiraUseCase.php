@@ -54,6 +54,7 @@ class ProcessarTransacaoFinanceiraUseCase
                 'id_pedido'   => $id_pedido,
                 'metodo'      => $metodo,
                 'status'      => $status,
+                'recebido_em' => $status === 'aprovado' ? date('Y-m-d H:i:s') : null,
                 'valor'       => $valor,
                 'gateway_ref' => $gatewayRef,
             ], true);

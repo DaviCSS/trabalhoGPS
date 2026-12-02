@@ -32,9 +32,10 @@
 			cursor: pointer;
 		}
 	</style>
+    <link rel="stylesheet" href="<?= base_url('css/acessibilidade.css') ?>">
 </head>
 
-<body class="paginaDashboard">
+<body class="paginaDashboard modulo-inclusivo">
 
 	<header class="navBar">
 		<div class="logo">

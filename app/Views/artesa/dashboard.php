@@ -15,9 +15,10 @@
 
 <link rel="stylesheet" href="<?= base_url('css/stylesheet.css') ?>">
 	<link rel="stylesheet" href="<?= base_url('css/dashboard.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/acessibilidade.css') ?>">
 </head>
 
-<body class="paginaDashboard">
+<body class="paginaDashboard modulo-inclusivo">
 
 <header class="navBar">
 		<div class="logo">
@@ -83,7 +84,37 @@
             </h3>
             <p class="mb-1">Vendas recebidas: <strong><?= (int) ($vendasMes ?? 0) ?></strong></p>
             <p class="fs-4 fw-bold text-vinho mb-2">R$ <?= number_format($faturamentoMes ?? 0, 2, ',', '.') ?></p>
-            <a href="<?= base_url('artesa/relatorio') ?>" class="fw-bold text-vinho">Ver histórico e relatórios</a>
+            <div class="border-top pt-3 mt-3">
+                <h4 class="fs-5 fw-bold">Recebido hoje</h4>
+                <p class="fs-4 fw-bold text-vinho mb-1">R$ <?= number_format($recebidoHoje ?? 0, 2, ',', '.') ?></p>
+                <p><?= (int) ($vendasHoje ?? 0) ?> venda(s) recebida(s)</p>
+            </div>
+            <button type="button" id="ouvirResumo" class="btn btn-lg btnPreco mb-3"
+                data-texto="<?= esc('Você recebeu hoje ' . number_format($recebidoHoje ?? 0, 2, ',', '.') . ' reais. Neste mês, recebeu ' . number_format($faturamentoMes ?? 0, 2, ',', '.') . ' reais. No total, recebeu ' . number_format($totalFaturado ?? 0, 2, ',', '.') . ' reais.', 'attr') ?>">
+                <span class="material-symbols-outlined align-middle" aria-hidden="true">volume_up</span> Ouvir meu resumo
+            </button>
+            <p id="avisoAudio" role="status" hidden>O áudio não está disponível neste navegador.</p>
+            <noscript><p>O áudio precisa do JavaScript. Os valores continuam disponíveis acima.</p></noscript>
+            <div><a href="<?= base_url('artesa/relatorio') ?>" class="fw-bold text-vinho">Ver histórico e relatórios</a></div>
+            <details class="ajudaPreco mt-3">
+                <summary>Ver minhas vendas por mês</summary>
+                <div class="p-3">
+                    <p>Quanto você recebeu em cada um dos últimos seis meses.</p>
+                    <?php $maior = max(1, ...array_column($graficoVendas, 'valor')); ?>
+                    <?php foreach ($graficoVendas as $item): ?>
+                        <div class="mb-3">
+                            <div class="d-flex flex-wrap justify-content-between gap-1">
+                                <strong><?= esc($item['mes']) ?></strong>
+                                <span>R$ <?= number_format($item['valor'], 2, ',', '.') ?></span>
+                            </div>
+                            <div class="barraVendas" aria-hidden="true">
+                                <div style="width: <?= (float) min(100, max(0, $item['valor'] / $maior * 100)) ?>%"></div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </details>
+            <script src="<?= base_url('js/ouvirResumo.js') ?>" defer></script>
         </div>
 
         <div class="card border-0 shadow-sm rounded-4 p-4 mb-3">

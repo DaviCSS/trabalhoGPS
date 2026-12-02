@@ -15,9 +15,10 @@
 
 <link rel="stylesheet" href="<?= base_url('css/stylesheet.css') ?>">
 	<link rel="stylesheet" href="<?= base_url('css/meusProdutos.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/acessibilidade.css') ?>">
 </head>
 
-<body class="paginaMeusProdutos bg-offwhite">
+<body class="paginaMeusProdutos bg-offwhite modulo-inclusivo">
 
 <header class="navBar">
 		<div class="logo">

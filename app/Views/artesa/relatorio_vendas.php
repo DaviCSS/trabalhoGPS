@@ -16,9 +16,10 @@
     <link rel="stylesheet" href="<?= base_url('css/stylesheet.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/dashboard.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/relatorio.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/acessibilidade.css') ?>">
 </head>
 
-<body class="paginaDashboard">
+<body class="paginaDashboard modulo-inclusivo">
 
 <header class="navBar">
     <div class="logo"><h1>Crochettei</h1></div>
@@ -36,12 +37,14 @@
 <div class="dashboardHeader">
     <h2><span class="material-symbols-outlined align-middle me-2">bar_chart</span>Minhas Vendas</h2>
     <p>Veja quanto recebeu e quais vendas aconteceram em cada período.</p>
+    <p>Recebimentos são agrupados pela data de confirmação registrada no sistema.</p>
 </div>
 
 <main class="container py-4 px-3 px-md-4">
     <form method="get" action="<?= base_url('artesa/relatorio') ?>" class="card border-0 shadow-sm rounded-4 p-3 p-md-4 mb-4">
         <h3 class="fs-5 text-vinho fw-bold">Escolha o período</h3>
         <div class="d-flex gap-2 flex-wrap mb-3">
+            <a class="btn <?= $periodo === 'hoje' ? 'btn-dark' : 'btn-outline-secondary' ?>" href="<?= base_url('artesa/relatorio') . '?periodo=hoje' ?>">Hoje</a>
             <a class="btn <?= $periodo === 'semana' ? 'btn-dark' : 'btn-outline-secondary' ?>" href="<?= base_url('artesa/relatorio') . '?periodo=semana' ?>">Esta semana</a>
             <a class="btn <?= $periodo === 'mes_atual' ? 'btn-dark' : 'btn-outline-secondary' ?>" href="<?= base_url('artesa/relatorio') . '?periodo=mes_atual' ?>">Este mês</a>
             <a class="btn <?= $periodo === 'mes_anterior' ? 'btn-dark' : 'btn-outline-secondary' ?>" href="<?= base_url('artesa/relatorio') . '?periodo=mes_anterior' ?>">Mês passado</a>

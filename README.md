@@ -214,3 +214,32 @@ Se o `.env` já tiver configurações de banco, **não as substitua**: adicione 
 
 Esses dois PBIs não exigem nova migration.
 
+
+## Último incremento — precificação e acessibilidade
+
+- **PBIs 05 e 06:** no passo Nome e Preço, abra a ajuda opcional para informar o custo total dos materiais e as horas de trabalho por peça. A sugestão usa o valor da hora e a margem de referência. O preço só é preenchido ao clicar em **Usar preço sugerido** e continua editável. É possível cadastrar e editar sem informar os custos.
+- **Configurações da Minha Conta > Configurações de preços:** valores iniciais de R$ 15 por hora e 30% de margem, personalizáveis por artesã. São referências ilustrativas, não regras obrigatórias. Custo = material + horas × valor da hora; preço sugerido = custo ÷ (1 − margem/100). Exemplo: R$ 25 de material e 3 horas a R$ 15 resultam em custo de R$ 70 e sugestão de R$ 100 com margem de 30%.
+- **PBI 13:** contraste, foco de teclado, campos legíveis e áreas de toque ampliadas nas telas da artesã, preservando a identidade visual.
+- **PBI 16:** gráfico de barras dos últimos seis meses, recolhido por padrão no painel; os valores são apresentados em texto e não exigem biblioteca externa.
+- **PBI 17:** botão de leitura do resumo financeiro em português com a síntese de voz do navegador; depende do suporte do navegador/dispositivo. Não é acionado automaticamente.
+- **PBI 18:** resumo de hoje e filtro diário no relatório. Receitas de pedidos usam a data registrada de confirmação; para pagamentos anteriores à migration, usa-se a última atualização do pagamento como aproximação. Não há consulta ao extrato bancário.
+- **PBI 19:** orientações e link oficial para a Carteira Nacional do Artesão na área de configurações, sem modificar o termômetro MEI.
+- **PBI 20:** comparativo de preço, custo e lucro estimado por peça na área avançada. Utiliza custos registrados e valor da hora atual; não é contabilidade nem lucro realizado. Produtos sem dados permanecem válidos.
+- **PBI 10:** termômetro existente mantido sem mudanças. PBIs 08 e 09 não foram priorizados (novo perfil, permissões e privacidade).
+
+### Atualizar e testar
+
+Execute novamente as migrations antes de abrir o sistema atualizado:
+
+~~~bash
+php spark migrate
+vendor/bin/phpunit tests/unit/PrecificacaoServiceTest.php
+~~~
+
+Verificação manual:
+1. Cadastre uma peça sem abrir a ajuda de preço; confira que o fluxo antigo funciona.
+2. Informe materiais (25) e horas (3), clique na sugestão (100 com os valores iniciais) e altere o preço manualmente antes de salvar.
+3. Edite a peça e confira se os custos foram preservados. Altere as referências na área avançada; confira que a próxima sugestão muda, mas o preço de peças já salvas não.
+4. Registre uma venda avulsa e confirme um Pix pendente; confira os resumos, o filtro de hoje e o gráfico.
+5. Teste leitura em voz alta, foco por teclado, contraste e navegação em celular.
+6. Confira o comparativo de rentabilidade, incluindo uma peça sem custos e outra com preço inferior ao custo.

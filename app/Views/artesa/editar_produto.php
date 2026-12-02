@@ -16,9 +16,10 @@
 <link rel="stylesheet" href="<?= base_url('css/stylesheet.css') ?>">
 	<link rel="stylesheet" href="<?= base_url('css/cadastroProduto.css') ?>">
 	<link rel="stylesheet" href="<?= base_url('css/editarProduto.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/acessibilidade.css') ?>">
 </head>
 
-<body class="paginaCadastroProduto">
+<body class="paginaCadastroProduto modulo-inclusivo">
 
 <header class="navBar">
 		<div class="logo">

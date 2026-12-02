@@ -18,6 +18,10 @@ class FinanceiroService
             return [null, null, 'Todas as vendas'];
         }
 
+        if ($periodo === 'hoje') {
+            return [$hoje, $hoje->modify('+1 day'), 'Hoje'];
+        }
+
         if ($periodo === 'semana') {
             $inicio = $hoje->modify('monday this week');
             return [$inicio, $inicio->modify('+7 days'), 'Esta semana'];
@@ -39,6 +43,26 @@ class FinanceiroService
         return [$inicio, $inicio->modify('+1 month'), 'Este mês'];
     }
 
+    // Agrupa as receitas já consultadas, sem novas consultas ao banco.
+    public function resumoMensal(array $registros): array
+    {
+        $inicio = new \DateTimeImmutable('first day of this month');
+        $meses = [];
+        for ($i = 5; $i >= 0; $i--) {
+            $mes = $inicio->modify('-' . $i . ' months');
+            $meses[$mes->format('Y-m')] = ['mes' => $mes->format('m/Y'), 'valor' => 0.0];
+        }
+
+        foreach ($registros as $registro) {
+            $mes = substr($registro['data'], 0, 7);
+            if ($registro['recebido'] && isset($meses[$mes])) {
+                $meses[$mes]['valor'] += $registro['valor'];
+            }
+        }
+
+        return array_values($meses);
+    }
+
     // Junta as vendas cadastradas e os pedidos do site
     public function consultar(int $id_artesao, string $periodo = 'mes_atual', string $mes = ''): array
     {
@@ -50,12 +74,15 @@ class FinanceiroService
         $entregues = 0;
 
         foreach ((new PedidoModel())->listarPorArtesa($id_artesao) as $pedido) {
-            $data = new \DateTimeImmutable($pedido->created_at);
+            $recebido = ($pedido->status_pagamento === 'aprovado' && $pedido->status_entrega !== 'cancelado');
+            // Para receitas, usa a confirmação registrada; pedidos antigos usam a última atualização do pagamento.
+            $dataRegistro = $recebido
+                ? ($pedido->recebido_em ?? $pedido->pagamento_atualizado_em ?? $pedido->created_at)
+                : $pedido->created_at;
+            $data = new \DateTimeImmutable($dataRegistro);
             if (($inicio && $data < $inicio) || ($fim && $data >= $fim)) {
                 continue;
             }
-
-            $recebido = ($pedido->status_pagamento === 'aprovado' && $pedido->status_entrega !== 'cancelado');
             $cancelado = ($pedido->status_entrega === 'cancelado');
 
             if ($recebido) {
@@ -73,7 +100,7 @@ class FinanceiroService
                 'id'        => $pedido->id,
                 'produto'   => 'Pedido #' . $pedido->id,
                 'cliente'   => $pedido->cliente_nome ?? 'Cliente',
-                'data'      => $pedido->created_at,
+                'data'      => $dataRegistro,
                 'valor'     => (float) $pedido->valor_total,
                 'situacao'  => $cancelado ? 'Cancelado' : ($recebido ? 'Recebido' : 'Pendente'),
                 'recebido'  => $recebido,
