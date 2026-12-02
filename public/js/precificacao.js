@@ -25,10 +25,13 @@ if (ajudaPreco) {
             resultado.textContent = 'Custo da peça: ' + moeda.format(custo) + '. Informe um preço de venda válido.';
             return;
         }
-        resultado.textContent = 'Custo da peça: ' + moeda.format(custo) + ' | Sugestão de preço: ' + moeda.format(sugestao);
+        resultado.textContent = 'Custo da peça: ' + moeda.format(custo) + ' | Sugestão de preço: ' + moeda.format(sugestao) + ' (margem de ' + margem.toLocaleString('pt-BR') + '%).';
         botao.disabled = false;
     }
 
+    // Reabre a ajuda caso um valor opcional inválido impeça o envio do formulário.
+    material.addEventListener('invalid', () => { ajudaPreco.open = true; });
+    horas.addEventListener('invalid', () => { ajudaPreco.open = true; });
     material.addEventListener('input', calcularSugestao);
     horas.addEventListener('input', calcularSugestao);
     botao.addEventListener('click', function () {

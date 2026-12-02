@@ -7,7 +7,7 @@ $margem = (float) ($artesao->margem_lucro ?? \App\Services\PrecificacaoService::
 <details class="ajudaPreco mb-4 border rounded-3" id="ajudaPreco"
     data-valor-hora="<?= esc((string) $valorHora, 'attr') ?>"
     data-margem="<?= esc((string) $margem, 'attr') ?>"
-    <?= ($material !== '' || $horas !== '') ? 'open' : '' ?>>
+    <?= ((is_scalar($material) && (string) $material !== '') || (is_scalar($horas) && (string) $horas !== '')) ? 'open' : '' ?>>
     <summary class="p-3 fw-bold">Preciso de ajuda para escolher o preço (opcional)</summary>
     <div class="p-3">
         <p>Conte quanto gastou e quanto tempo levou para fazer uma peça.</p>

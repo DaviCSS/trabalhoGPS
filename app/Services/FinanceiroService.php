@@ -12,7 +12,7 @@ class FinanceiroService
     // Retorna o período de consulta e o texto exibido no relatório
     private function intervalo(string $periodo, string $mes): array
     {
-        $hoje = new \DateTimeImmutable('today');
+        $hoje = new \DateTimeImmutable('today', new \DateTimeZone('America/Sao_Paulo'));
 
         if ($periodo === 'total') {
             return [null, null, 'Todas as vendas'];
@@ -33,7 +33,7 @@ class FinanceiroService
         }
 
         if ($periodo === 'mes' && preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $mes)) {
-            $inicio = \DateTimeImmutable::createFromFormat('!Y-m-d', $mes . '-01');
+            $inicio = \DateTimeImmutable::createFromFormat('!Y-m-d', $mes . '-01', new \DateTimeZone('America/Sao_Paulo'));
             if ($inicio !== false) {
                 return [$inicio, $inicio->modify('+1 month'), $inicio->format('m/Y')];
             }
@@ -46,7 +46,7 @@ class FinanceiroService
     // Agrupa as receitas já consultadas, sem novas consultas ao banco.
     public function resumoMensal(array $registros): array
     {
-        $inicio = new \DateTimeImmutable('first day of this month');
+        $inicio = new \DateTimeImmutable('first day of this month', new \DateTimeZone('America/Sao_Paulo'));
         $meses = [];
         for ($i = 5; $i >= 0; $i--) {
             $mes = $inicio->modify('-' . $i . ' months');
@@ -79,7 +79,7 @@ class FinanceiroService
             $dataRegistro = $recebido
                 ? ($pedido->recebido_em ?? $pedido->pagamento_atualizado_em ?? $pedido->created_at)
                 : $pedido->created_at;
-            $data = new \DateTimeImmutable($dataRegistro);
+            $data = (new \DateTimeImmutable($dataRegistro))->setTimezone(new \DateTimeZone('America/Sao_Paulo'));
             if (($inicio && $data < $inicio) || ($fim && $data >= $fim)) {
                 continue;
             }
@@ -100,7 +100,7 @@ class FinanceiroService
                 'id'        => $pedido->id,
                 'produto'   => 'Pedido #' . $pedido->id,
                 'cliente'   => $pedido->cliente_nome ?? 'Cliente',
-                'data'      => $dataRegistro,
+                'data'      => $data->format('Y-m-d H:i:s'),
                 'valor'     => (float) $pedido->valor_total,
                 'situacao'  => $cancelado ? 'Cancelado' : ($recebido ? 'Recebido' : 'Pendente'),
                 'recebido'  => $recebido,
@@ -110,7 +110,7 @@ class FinanceiroService
 
         $vendas = (new VendaAvulsaModel())->where('id_artesao', $id_artesao)->findAll();
         foreach ($vendas as $venda) {
-            $data = new \DateTimeImmutable($venda->created_at);
+            $data = (new \DateTimeImmutable($venda->created_at))->setTimezone(new \DateTimeZone('America/Sao_Paulo'));
             if (($inicio && $data < $inicio) || ($fim && $data >= $fim)) {
                 continue;
             }
@@ -122,7 +122,7 @@ class FinanceiroService
                 'id'       => $venda->id,
                 'produto'  => $venda->produto,
                 'cliente'  => 'Venda registrada',
-                'data'     => $venda->created_at,
+                'data'     => $data->format('Y-m-d H:i:s'),
                 'valor'    => (float) $venda->valor,
                 'situacao' => 'Recebido',
                 'recebido' => true,

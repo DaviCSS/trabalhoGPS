@@ -222,7 +222,7 @@ Esses dois PBIs não exigem nova migration.
 - **PBI 13:** contraste, foco de teclado, campos legíveis e áreas de toque ampliadas nas telas da artesã, preservando a identidade visual.
 - **PBI 16:** gráfico de barras dos últimos seis meses, recolhido por padrão no painel; os valores são apresentados em texto e não exigem biblioteca externa.
 - **PBI 17:** botão de leitura do resumo financeiro em português com a síntese de voz do navegador; depende do suporte do navegador/dispositivo. Não é acionado automaticamente.
-- **PBI 18:** resumo de hoje e filtro diário no relatório. Receitas de pedidos usam a data registrada de confirmação; para pagamentos anteriores à migration, usa-se a última atualização do pagamento como aproximação. Não há consulta ao extrato bancário.
+- **PBI 18:** resumo de hoje e filtro diário no relatório. Os períodos consideram o horário de Brasília. Receitas de pedidos usam a data registrada de confirmação; para pagamentos anteriores à migration, usa-se a última atualização do pagamento como aproximação. Não há consulta ao extrato bancário.
 - **PBI 19:** orientações e link oficial para a Carteira Nacional do Artesão na área de configurações, sem modificar o termômetro MEI.
 - **PBI 20:** comparativo de preço, custo e lucro estimado por peça na área avançada. Utiliza custos registrados e valor da hora atual; não é contabilidade nem lucro realizado. Produtos sem dados permanecem válidos.
 - **PBI 10:** termômetro existente mantido sem mudanças. PBIs 08 e 09 não foram priorizados (novo perfil, permissões e privacidade).
@@ -234,6 +234,8 @@ Execute novamente as migrations antes de abrir o sistema atualizado:
 ~~~bash
 php spark migrate
 vendor/bin/phpunit tests/unit/PrecificacaoServiceTest.php
+vendor/bin/phpunit tests/unit/FinanceiroServiceTest.php
+node --test tests/js/precificacao.test.js
 ~~~
 
 Verificação manual:

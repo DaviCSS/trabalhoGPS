@@ -21,3 +21,13 @@ jobs:
         run: vendor/bin/phpunit tests/unit/PixServiceTest.php
       - name: Testar suporte WhatsApp
         run: vendor/bin/phpunit tests/unit/SuporteWhatsAppServiceTest.php
+
+      - name: Testar precificacao e resumo financeiro
+        run: |
+          vendor/bin/phpunit tests/unit/PrecificacaoServiceTest.php
+          vendor/bin/phpunit tests/unit/FinanceiroServiceTest.php
+      - name: Conferir scripts do ultimo incremento
+        run: |
+          node --check public/js/precificacao.js
+          node --check public/js/ouvirResumo.js
+          node --test tests/js/precificacao.test.js

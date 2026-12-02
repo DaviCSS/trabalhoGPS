@@ -89,7 +89,7 @@
 				<div class="row g-3">
 					<div class="col-6">
 						<label class="labelGigante" for="precoProduto">Preço (R$) <span class="badgeObrigatorioProduto">Obrigatório</span></label>
-						<input type="number" id="precoProduto" name="preco" class="inputGigante" value="<?= $produto->preco ?>" step="0.01" min="0.01" required>
+						<input type="number" id="precoProduto" name="preco" class="inputGigante" value="<?= esc((string) old('preco', $produto->preco, false), 'attr') ?>" step="0.01" min="0.01" required>
 					</div>
 					<div class="col-6">
 						<label class="labelGigante" for="tipoProduto">Tipo <span class="badgeObrigatorioProduto">Obrigatório</span></label>
