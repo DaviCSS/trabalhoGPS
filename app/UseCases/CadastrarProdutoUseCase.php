@@ -22,13 +22,15 @@ class CadastrarProdutoUseCase
 
         $dados['artesao_id'] = $artesaoId;
 
-        if ($imagem !== null && $imagem->isValid() && !$imagem->hasMoved()) {
-            $dados['imagem_path'] = $this->processarUpload($imagem);
+        if ($imagem === null || !$imagem->isValid() || $imagem->hasMoved()) {
+            throw new \RuntimeException('Selecione uma foto JPG ou PNG de até 2 MB.');
         }
+        $dados['imagem_path'] = $this->processarUpload($imagem);
 
         $id = $this->produtoModel->insert($dados, true);
 
         if ($id === false) {
+            $this->removerImagemAntiga($dados['imagem_path']);
             $erros     = $this->produtoModel->errors();
             $mensagem  = implode(' | ', $erros);
             throw new \RuntimeException($mensagem);

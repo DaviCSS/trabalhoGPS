@@ -71,8 +71,10 @@
 					</div>
 				</div>
 				<?php endif; ?>
-				<input type="file" id="fotoProduto" name="foto" accept="image/*" class="form-control mt-2">
-				<div class="form-text text-fendi">Deixe em branco para manter a foto atual.</div>
+				<input type="file" id="fotoProduto" name="foto" accept="image/jpeg,image/png" class="form-control mt-2">
+				<div class="form-text text-fendi">Deixe em branco para manter a foto atual. Fotos JPG ou PNG grandes são reduzidas automaticamente.</div>
+				<p id="statusFoto" role="status" aria-live="polite" class="mt-2"></p>
+				<button type="button" id="manterFoto" class="btn btn-outline-secondary btn-sm" hidden>Manter foto atual</button>
 			</div>
 
 <div class="cardFormularioProduto">
@@ -175,6 +177,7 @@
 	</footer>
 
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmxc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+	<script src="<?= base_url('js/compressao-imagem.js') ?>?v=1"></script>
 	<script>
 		function toggleCampos() {
 			const tipo = document.getElementById('tipoProduto').value;
@@ -208,16 +211,17 @@
 		document.querySelectorAll('.toast').forEach(t => new bootstrap.Toast(t, { delay: 5000 }).show());
 
 		// Preview de troca de foto
-		document.getElementById('fotoProduto')?.addEventListener('change', function () {
-			const file = this.files?.[0];
-			if (!file) return;
-			const reader = new FileReader();
-			reader.onload = (e) => {
-				const area = document.querySelector('.areaUpload');
-				const img  = area?.querySelector('img.img-preview');
-				if (img) img.src = e.target?.result;
-			};
-			reader.readAsDataURL(file);
+		const fotoEdicao = document.getElementById('fotoProduto');
+		const imgEdicao = document.querySelector('.areaUpload img.img-preview');
+		const fotoOriginal = imgEdicao?.getAttribute('src');
+		const manterFoto = document.getElementById('manterFoto');
+		prepararFotoProduto(fotoEdicao, document.getElementById('statusFoto'), (url) => {
+			if (imgEdicao) imgEdicao.src = url || fotoOriginal;
+			manterFoto.hidden = !fotoEdicao.files.length;
+		});
+		manterFoto.addEventListener('click', () => {
+			fotoEdicao.value = '';
+			fotoEdicao.dispatchEvent(new Event('change'));
 		});
 	</script>
 </body>

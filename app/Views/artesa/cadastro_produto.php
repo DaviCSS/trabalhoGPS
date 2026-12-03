@@ -94,9 +94,10 @@
 					<input type="file" id="fotoProduto" name="foto" accept="image/jpeg,image/png" style="display:none;" required>
 					<span class="material-symbols-outlined" style="font-size: 3em; color: #b5a89e;">add_a_photo</span>
 					<p>Toque aqui para adicionar a foto <span class="badgeObrigatorioProduto">Obrigatório</span></p>
-					<small class="text-fendi">JPG ou PNG, máximo 2MB.</small>
+					<small class="text-fendi">JPG ou PNG. Fotos grandes são reduzidas automaticamente.</small>
 				</div>
 				<div id="erroFoto" class="text-danger mt-2 fw-bold text-center" style="display: none;">Por favor, selecione uma foto da peça.</div>
+				<p id="statusFoto" role="status" aria-live="polite" class="mt-2 text-center"></p>
 				<div id="previewFoto" class="mt-3" style="display:none;">
 					<img id="previewImg" src="" alt="Preview da foto" style="max-height:220px; border-radius:16px; box-shadow: 0 4px 16px rgba(0,0,0,0.10);">
 				</div>
@@ -255,6 +256,7 @@
 		integrity="sha384-YvpcrYf0tY3lHB60NNkmxc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
 		crossorigin="anonymous"></script>
 
+	<script src="<?= base_url('js/compressao-imagem.js') ?>?v=1"></script>
 	<script>
 		function toggleCampos() {
 			const tipo = document.getElementById('tipoProduto').value;
@@ -309,7 +311,7 @@
 							if (campos[i].closest('details')) campos[i].closest('details').open = true;
 							if (campos[i].type === 'file') {
 								const erro = document.getElementById('erroFoto');
-								if (erro) erro.style.display = 'block';
+								if (erro && !campos[i].files.length) erro.style.display = 'block';
 							} else {
 								campos[i].reportValidity();
 							}
@@ -356,24 +358,15 @@
 		areaUpload?.addEventListener('click', () => inputFoto?.click());
 		areaUpload?.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') inputFoto?.click(); });
 
-		inputFoto?.addEventListener('change', function () {
-			const file = this.files?.[0];
-			if (!file) return;
-			
+		prepararFotoProduto(inputFoto, document.getElementById('statusFoto'), (url) => {
 			const erro = document.getElementById('erroFoto');
-			if (erro) erro.style.display = 'none';
-
-			const reader = new FileReader();
-			reader.onload = (e) => {
-				const preview = document.getElementById('previewFoto');
-				const img     = document.getElementById('previewImg');
-				if (preview && img) {
-					img.src = e.target?.result;
-					preview.style.display = 'block';
-					areaUpload.style.borderColor = '#4a6741';
-				}
-			};
-			reader.readAsDataURL(file);
+			const preview = document.getElementById('previewFoto');
+			const img = document.getElementById('previewImg');
+			erro.style.display = 'none';
+			preview.style.display = url ? 'block' : 'none';
+			if (url) img.src = url;
+			else img.removeAttribute('src');
+			areaUpload.style.borderColor = url ? '#4a6741' : '';
 		});
 
 		// ============================================================

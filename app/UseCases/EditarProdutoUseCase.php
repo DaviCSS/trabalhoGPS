@@ -33,18 +33,24 @@ class EditarProdutoUseCase
 
         unset($dados['artesao_id']);
 
-        if ($imagem !== null && $imagem->isValid() && !$imagem->hasMoved()) {
-
-            $this->removerImagemAntiga($produto->imagem_path);
+        if ($imagem !== null && $imagem->getError() !== UPLOAD_ERR_NO_FILE) {
+            if (!$imagem->isValid() || $imagem->hasMoved()) {
+                throw new \RuntimeException('Não foi possível enviar a foto. Escolha outra imagem de até 2 MB.');
+            }
             $dados['imagem_path'] = $this->processarUpload($imagem);
         }
 
         $resultado = $this->produtoModel->update($produtoId, $dados);
 
         if ($resultado === false) {
+            $this->removerImagemAntiga($dados['imagem_path'] ?? null);
             $erros    = $this->produtoModel->errors();
             $mensagem = implode(' | ', $erros);
             throw new \RuntimeException($mensagem);
+        }
+
+        if (isset($dados['imagem_path'])) {
+            $this->removerImagemAntiga($produto->imagem_path);
         }
 
         return true;
