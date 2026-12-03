@@ -33,6 +33,7 @@
 		}
 	</style>
     <link rel="stylesheet" href="<?= base_url('css/acessibilidade.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/mobile.css') ?>?v=1" media="(max-width: 767px)">
 </head>
 
 <body class="paginaDashboard modulo-inclusivo">

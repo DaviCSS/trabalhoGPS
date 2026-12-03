@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="<?= base_url('css/stylesheet.css') ?>">
 	<link rel="stylesheet" href="<?= base_url('css/dashboard.css') ?>">
 	<link rel="stylesheet" href="<?= base_url('css/dashboardCliente.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/mobile.css') ?>?v=1" media="(max-width: 767px)">
 </head>
 
 <body class="paginaDashboardCliente">

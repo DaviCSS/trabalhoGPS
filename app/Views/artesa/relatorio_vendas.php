@@ -17,9 +17,10 @@
     <link rel="stylesheet" href="<?= base_url('css/dashboard.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/relatorio.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/acessibilidade.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/mobile.css') ?>?v=1" media="(max-width: 767px)">
 </head>
 
-<body class="paginaDashboard modulo-inclusivo">
+<body class="paginaDashboard modulo-inclusivo relatorioMobile">
 
 <header class="navBar">
     <div class="logo"><h1>Crochettei</h1></div>
@@ -43,7 +44,7 @@
 <main class="container py-4 px-3 px-md-4">
     <form method="get" action="<?= base_url('artesa/relatorio') ?>" class="card border-0 shadow-sm rounded-4 p-3 p-md-4 mb-4">
         <h3 class="fs-5 text-vinho fw-bold">Escolha o período</h3>
-        <div class="d-flex gap-2 flex-wrap mb-3">
+        <div class="d-flex gap-2 flex-wrap mb-3 periodosMobile">
             <a class="btn <?= $periodo === 'hoje' ? 'btn-dark' : 'btn-outline-secondary' ?>" href="<?= base_url('artesa/relatorio') . '?periodo=hoje' ?>">Hoje</a>
             <a class="btn <?= $periodo === 'semana' ? 'btn-dark' : 'btn-outline-secondary' ?>" href="<?= base_url('artesa/relatorio') . '?periodo=semana' ?>">Esta semana</a>
             <a class="btn <?= $periodo === 'mes_atual' ? 'btn-dark' : 'btn-outline-secondary' ?>" href="<?= base_url('artesa/relatorio') . '?periodo=mes_atual' ?>">Este mês</a>
@@ -63,7 +64,7 @@
         </div>
     </form>
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 resultadoMobile">
         <h3 class="fs-5 fw-bold text-vinho m-0">Resultado: <?= esc($resumo['periodo']) ?></h3>
         <?php $consultaExportacao = http_build_query(['periodo' => $periodo, 'mes' => $mes]); ?>
         <a class="btn btn-lg text-white" style="background:#8C2C36;"
@@ -73,7 +74,7 @@
         </a>
     </div>
 
-    <div class="row g-3 mb-4">
+    <div class="row g-3 mb-4 metricasMobile">
         <div class="col-12 col-sm-6 col-lg-3">
             <div class="cardMetrica">
                 <div class="metricaIcone" style="background:#fdf6f6;">
@@ -115,7 +116,7 @@
     <div class="tabelaVendas">
         <div class="tabelaVendasCabecalho"><h3>Histórico de vendas</h3></div>
         <div class="table-responsive">
-            <table class="table tabelaSimples" aria-label="Histórico de vendas no período">
+            <table class="table tabelaSimples tabelaMobile" role="table" aria-label="Histórico de vendas no período">
                 <thead>
                     <tr>
                         <th>Data</th>
@@ -131,15 +132,15 @@
                     <?php else: ?>
                         <?php foreach ($resumo['registros'] as $registro): ?>
                             <tr>
-                                <td><?= date('d/m/Y', strtotime($registro['data'])) ?></td>
-                                <td class="fw-bold"><?= esc($registro['produto']) ?></td>
-                                <td><?= esc($registro['tipo']) ?></td>
-                                <td>
+                                <td data-rotulo="Data"><?= date('d/m/Y', strtotime($registro['data'])) ?></td>
+                                <td data-rotulo="Venda" class="fw-bold"><?= esc($registro['produto']) ?></td>
+                                <td data-rotulo="Origem"><?= esc($registro['tipo']) ?></td>
+                                <td data-rotulo="Situação">
                                     <span class="badgeStatus <?= $registro['recebido'] ? 'badge-verde' : 'badge-amarelo' ?>">
                                         <?= esc($registro['situacao']) ?>
                                     </span>
                                 </td>
-                                <td class="text-end fw-bold text-cafe">R$ <?= number_format($registro['valor'], 2, ',', '.') ?></td>
+                                <td data-rotulo="Valor" class="text-end fw-bold text-cafe">R$ <?= number_format($registro['valor'], 2, ',', '.') ?></td>
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>

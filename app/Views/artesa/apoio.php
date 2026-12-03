@@ -303,6 +303,7 @@
 		}
 	</style>
     <link rel="stylesheet" href="<?= base_url('css/acessibilidade.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/mobile.css') ?>?v=1" media="(max-width: 767px)">
 </head>
 
 <body class="paginaApoioArtesa modulo-inclusivo">
@@ -506,20 +507,20 @@
         <div class="card p-3 mb-4">
             <p>Estimativa por peça com os custos informados e o valor da hora atual. Não inclui frete nem outras despesas e não representa lucro de vendas já realizadas.</p>
             <div class="table-responsive">
-                <table class="table align-middle">
+                <table class="table align-middle tabelaMobile" role="table" aria-label="Rentabilidade das peças">
                     <thead><tr><th scope="col">Peça</th><th scope="col">Preço</th><th scope="col">Custo</th><th scope="col">Lucro estimado</th></tr></thead>
                     <tbody>
                     <?php foreach ($produtos as $peca): ?>
                         <tr>
-                            <td><a class="text-vinho" href="<?= base_url('artesa/produtos/editar/' . (int) $peca->id) ?>"><?= esc($peca->nome) ?></a></td>
-                            <td>R$ <?= number_format((float) $peca->preco, 2, ',', '.') ?></td>
+                            <td data-rotulo="Peça"><a class="text-vinho" href="<?= base_url('artesa/produtos/editar/' . (int) $peca->id) ?>"><?= esc($peca->nome) ?></a></td>
+                            <td data-rotulo="Preço">R$ <?= number_format((float) $peca->preco, 2, ',', '.') ?></td>
                             <?php if ($peca->custo_material !== null && $peca->horas_trabalhadas !== null): ?>
                                 <?php
                                 $calculo = (new \App\Services\PrecificacaoService())->calcular((float) $peca->custo_material, (float) $peca->horas_trabalhadas, (float) ($artesao->valor_hora ?? 15), (float) ($artesao->margem_lucro ?? 30));
                                 $lucro = (float) $peca->preco - $calculo['custo'];
                                 ?>
-                                <td>R$ <?= number_format($calculo['custo'], 2, ',', '.') ?></td>
-                                <td class="fw-bold <?= $lucro < 0 ? 'text-danger' : 'text-success' ?>">R$ <?= number_format($lucro, 2, ',', '.') ?><?= $lucro < 0 ? ' (prejuízo estimado)' : '' ?></td>
+                                <td data-rotulo="Custo">R$ <?= number_format($calculo['custo'], 2, ',', '.') ?></td>
+                                <td data-rotulo="Lucro estimado" class="fw-bold <?= $lucro < 0 ? 'text-danger' : 'text-success' ?>">R$ <?= number_format($lucro, 2, ',', '.') ?><?= $lucro < 0 ? ' (prejuízo estimado)' : '' ?></td>
                             <?php else: ?>
                                 <td colspan="2">Custos não informados</td>
                             <?php endif; ?>

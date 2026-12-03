@@ -15,6 +15,7 @@
 
 	<link rel="stylesheet" href="<?= base_url('css/stylesheet.css') ?>">
 	<link rel="stylesheet" href="<?= base_url('css/home.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/mobile.css') ?>?v=1" media="(max-width: 767px)">
 </head>
 
 <body>

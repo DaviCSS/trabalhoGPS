@@ -1,0 +1,159 @@
+/* Estilos exclusivos para celulares; não afetam o desktop. */
+@media (max-width: 767px) {
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+    body, main, main > *, .container, .card, .card-body, .row > *, form { min-width: 0; }
+    img { max-width: 100%; }
+    input:not([type="checkbox"]):not([type="radio"]), select, textarea { max-width: 100%; font-size: max(16px, 1rem); }
+    input[type="month"], input[type="date"] { min-width: 0; width: 100%; }
+    .navBar { gap: 6px; padding: 8px 12px; flex-wrap: wrap; justify-content: space-between; }
+    .navBar .logo { flex: 1 1 auto; min-width: 0; }
+    .navBar .logo h1 { font-size: 1.35rem; white-space: nowrap; }
+    .navBar .botoes, .navBar .botLog { flex: 0 1 auto; gap: 3px; min-width: 0; }
+    .navBar .botoes { flex-wrap: wrap; justify-content: flex-end; }
+    .navBar .botoes button, .navBar .botoes a.navLink, .navBar .botLog button {
+        min-height: 44px; padding: 6px 9px; font-size: .85rem; line-height: 1.2; white-space: normal; justify-content: center;
+    }
+    .navBar .botoes button[aria-label*="Carrinho"] { min-width: 44px; }
+    .footerBottom { padding: 16px 12px !important; margin-top: 1.5rem; }
+    .footerBottom p { margin: 0; }
+    .toast-container { max-width: 100%; padding: 12px !important; }
+    .toast-container .toast { max-width: 100%; }
+
+    /* Início: texto separado da imagem, sem cortes. */
+    .homeHero { display: flex; flex-direction: column; background: #932121; box-shadow: none; }
+    .homeHero .heroImage { width: 100%; height: auto; max-height: 220px; object-fit: cover; }
+    .homeHero .heroTexto { position: static; transform: none; width: 100%; max-width: none; align-items: flex-start; text-align: left; padding: 22px 18px; gap: 10px; }
+    .homeHero .heroTexto h1 { font-size: 1.8rem; line-height: 1.2; text-shadow: none; }
+    .homeHero .heroTexto p { font-size: 1rem; text-shadow: none; }
+    .homeHero .badgeDestaque { font-size: .8rem; }
+    .destaquesCarrossel, .ctaDivisao, .pilares, .mensagemEmpoderamento { padding: 1.7rem 12px !important; }
+    #carouselDestaques .carousel-item > img, #carouselDestaques .carousel-item > div.d-block { height: clamp(180px, 55vw, 300px) !important; }
+    #carouselDestaques .carousel-caption { display: block !important; position: static; padding: 12px 36px 28px; border-radius: 0; }
+    #carouselDestaques .carousel-caption h5 { font-size: 1rem; margin-bottom: 4px; }
+    #carouselDestaques .carousel-caption p { margin-bottom: 0; font-size: .9rem; }
+    #carouselDestaques .carousel-control-prev, #carouselDestaques .carousel-control-next { bottom: 56px; width: 13%; }
+    .ctaDivisao .tituloSecao, .pilares .sectionHeader { margin-bottom: 1rem; }
+    .cardPerfil, .pilarCard { padding: 20px 16px; }
+    .cardPerfil .iconePerfil, .pilarCard .iconePilar { width: 52px; height: 52px; margin-bottom: 12px; }
+    .cardPerfil ul { margin-bottom: 16px; }
+    .cardPerfil p { margin-bottom: 12px; }
+    .footerContent { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 16px; margin-top: 1.5rem; text-align: left; }
+    .footerContent .footerCol:first-child { grid-column: 1 / -1; }
+
+    /* Catálogo: filtros compactos, sem ficarem por cima dos produtos. */
+    .paginaCatalogo .areaFiltros { position: static; padding: 10px 0; }
+    .paginaCatalogo .filtroBtns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; padding: 0 !important; }
+    .paginaCatalogo .btnFiltro { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px; font-size: .9rem; white-space: normal; text-align: center; }
+    .paginaCatalogo main > .text-center.my-5 { margin: 1.3rem 0 !important; }
+    .paginaCatalogo .tituloCatalogo { font-size: 1.65rem; margin: 0 0 .5rem; }
+    .paginaCatalogo main > .row { width: 100%; margin-inline: 0; --bs-gutter-x: 0; --bs-gutter-y: 16px; }
+    .paginaCatalogo .imagemProduto { height: clamp(160px, 55vw, 250px); }
+    .paginaCatalogo .infoProduto { padding: 16px; overflow-wrap: anywhere; }
+    .paginaCatalogo .artesaNome { margin-bottom: 10px; }
+    .paginaCatalogo .precoProduto { margin-bottom: 12px; }
+    .paginaCatalogo .btnCarrinho { font-size: 1rem; padding: 12px; min-height: 48px; }
+    .paginaCatalogo .cardProduto:hover, .paginaMeusProdutos .cardProduto:hover, .cardPerfil:hover { transform: none; }
+
+    /* Painéis, pedidos e cadastro. */
+    .dashboardHeader, .bannerCliente, .cabecalhoProduto { padding: 20px 14px; }
+    .dashboardHeader h2, .bannerCliente h2, .cabecalhoProduto h2 { font-size: 1.55rem; line-height: 1.3; }
+    .paginaDashboardCliente main.container, .paginaMeusProdutos main.container, .paginaCarrinho main.container { padding-top: 20px !important; padding-bottom: 20px !important; }
+    .paginaDashboard .row-cols-2 > .col .card { height: 100%; padding: 12px 8px !important; overflow-wrap: anywhere; }
+    .paginaDashboard .row-cols-2 > .col .card .fs-4 { font-size: 1.12rem !important; }
+    .painelRecolhivel > summary { gap: 8px; padding: 12px; min-height: 54px; }
+    .painelRecolhivelTitulo { font-size: 1rem; overflow-wrap: anywhere; }
+    .painelRecolhivelConteudo { padding: 12px; }
+    .areaAcoesPrincipais { padding-block: 12px; gap: 10px; }
+    .btnAcaoPrincipal { min-height: 80px; padding: 13px; gap: 10px; }
+    .btnAcaoIcone { width: 46px; height: 46px; }
+    .btnAcaoTexto, .textoAtalho, .pedidoClienteInfo { min-width: 0; overflow-wrap: anywhere; }
+    .btnAcaoTitulo { font-size: 1.02rem; }
+    .btnAcaoDesc { font-size: .85rem; }
+    .linkIrCompras, .rodapeAjudante { padding: 12px; }
+    .linkAjudanteCard { padding: 12px; }
+    .cardAtalho { padding: 14px; gap: 12px; }
+    .iconeAtalho { width: 48px; height: 48px; }
+    .pedidosClienteBox { padding: 14px; }
+    .pedidoClienteItem { gap: 8px; }
+    .pedidoClienteItem .badgeStatusCliente { white-space: normal; }
+    .cardPedido, .legendaBadges { width: 100%; min-width: 0; }
+    .cardPedidoCabecalho, .pedidoBadges, .cardPedidoAcoes { flex-wrap: wrap; gap: 8px; }
+    .pedidoDetalhe > div { min-width: 0; overflow-wrap: anywhere; }
+    .cardPedidoAcoes .btnAcao { white-space: normal; }
+    .wizardProgresso { padding-top: 12px; }
+    .wizardContador { margin-bottom: 0; }
+    .areaWizard { padding: 0 12px; margin-bottom: 1.5rem; }
+    .areaWizard form { width: 100%; }
+    .wizardCard { padding: 16px; margin-top: 12px; }
+    .wizardTituloPasso { font-size: 1.15rem; line-height: 1.3; }
+    .wizardDescPasso { margin-bottom: 12px; }
+    .areaWizard .areaUpload { padding: 22px 12px; }
+    #previewFoto { text-align: center; }
+    #previewImg { display: block; max-width: 100%; width: auto; height: auto; max-height: 200px !important; margin: 0 auto; object-fit: contain; }
+    .wizardNavegacao { gap: 8px; margin-top: 12px; flex-direction: column-reverse; }
+    .wizardNavegacao > span:empty { display: none; }
+    .wizardNavegacao .btnWizardProximo, .wizardNavegacao .btnWizardVoltar { width: 100%; max-width: none; flex: none; }
+    .ajudaPreco summary { padding: 12px; overflow-wrap: anywhere; }
+    .paginaCadastroProduto .areaFormProduto, .paginaCadastroProduto .cardFormularioProduto { width: 100%; max-width: 100%; }
+    .paginaCadastroProduto .cardFormularioProduto { padding: 16px; }
+    .paginaMeusProdutos main > .d-flex { margin-bottom: 1.25rem !important; gap: 12px !important; }
+    .paginaMeusProdutos .imgProduto { height: clamp(170px, 58vw, 260px); }
+    .paginaMeusProdutos .card-body { padding: 16px !important; }
+    .paginaMeusProdutos .card-price { margin-bottom: 12px !important; }
+
+    /* Informações avançadas: ações em linha própria. */
+    .paginaApoioArtesa .bannerApoioArtesa { padding: 18px 14px; }
+    .paginaApoioArtesa .bannerApoioTitulo { min-width: 0; overflow-wrap: anywhere; }
+    .paginaApoioArtesa .badgeContaArtesa { white-space: normal; max-width: 100%; }
+    .paginaApoioArtesa .areaVoltarArtesa { margin-top: 12px; padding-inline: 12px; }
+    .paginaApoioArtesa .btnVoltarPainelArtesa { min-height: 52px; padding: 12px; text-align: center; }
+    .paginaApoioArtesa .areaConfigArtesa { padding: 8px 12px 24px; }
+    .paginaApoioArtesa .secaoApoioTitulo { align-self: flex-start; margin: 20px 0 10px; }
+    .paginaApoioArtesa .areaConfigArtesa > .card, .paginaApoioArtesa .areaConfigArtesa > .cardConfig { width: 100%; max-width: 100%; }
+    .paginaApoioArtesa .cardConfig.p-4, .paginaApoioArtesa .card.p-4 { padding: 16px !important; }
+    .paginaApoioArtesa .cardConfigItem { display: grid; grid-template-columns: 42px minmax(0,1fr); align-items: start; gap: 8px 12px; padding: 14px; }
+    .paginaApoioArtesa .cardConfigTexto { min-width: 0; overflow-wrap: anywhere; }
+    .paginaApoioArtesa .cardConfigAcao { grid-column: 2; margin-left: 0; justify-content: flex-start; }
+    .paginaApoioArtesa .badgeEmBreve { white-space: normal; }
+    .paginaApoioArtesa .card .btn, .paginaApoioArtesa .cardConfig .btn { max-width: 100%; white-space: normal; }
+
+    /* Relatórios: cartões em vez de tabelas largas. */
+    .relatorioMobile main > *, .relatorioMobile .tabelaVendas { width: 100%; max-width: 100%; }
+    .relatorioMobile main > .row { margin-inline: 0; }
+    .relatorioMobile .metricasMobile > div { width: 50%; padding-inline: 4px; }
+    .relatorioMobile .cardMetrica { padding: 14px 6px; overflow-wrap: anywhere; }
+    .relatorioMobile .metricaIcone { width: 40px; height: 40px; }
+    .relatorioMobile .metricaValor { font-size: 1.2rem; }
+    .relatorioMobile .metricaRotulo { font-size: .84rem; }
+    .relatorioMobile .periodosMobile .btn { flex: 1 1 42%; white-space: normal; }
+    .relatorioMobile .resultadoMobile .btn, .relatorioMobile form button[type="submit"] { width: 100%; }
+    .tabelaMobile { width: 100%; margin: 0; display: block; }
+    .tabelaMobile thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    .tabelaMobile tbody, .tabelaMobile tfoot { display: block; width: 100%; }
+    .tabelaMobile tr { display: block; padding: 10px 12px; border-bottom: 1px solid #e2dcd5; }
+    .tabelaMobile tbody tr:last-child { border-bottom: 0; }
+    .tabelaMobile tbody td, .tabelaMobile tfoot td {
+        display: block; width: 100%; padding: 5px 0 !important; border: 0 !important;
+        text-align: left !important; background: transparent; box-shadow: none; overflow-wrap: anywhere; font-size: .95rem;
+    }
+    .tabelaMobile td[data-rotulo] { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 8px; align-items: start; }
+    .tabelaMobile td[data-rotulo]::before { content: attr(data-rotulo); color: #51413a; font-weight: 600; font-size: .85rem; }
+    .tabelaMobile .badgeStatus { white-space: normal; justify-self: start; }
+    .tabelaMobile .tabelaRodape { background: #f8f6f0; border-top: 1px solid #e2dcd5; }
+
+    /* Carrinho: itens e resumo fluem verticalmente. */
+    .paginaCarrinho .dashboardHeader { margin-top: 0; }
+    .paginaCarrinho main > .text-center.py-5 { padding-block: 20px !important; }
+    .paginaCarrinho main > .row { width: 100%; margin-inline: 0; --bs-gutter-x: 0; }
+    .carrinhoItem { padding: 14px; gap: 12px; flex-wrap: wrap; }
+    .carrinhoItemInfo { min-width: 0; overflow-wrap: anywhere; }
+    .carrinhoItemQtd, .carrinhoItemPreco { max-width: 100%; }
+    .resumoPedido { position: static; padding: 16px; }
+    .resumoLinha { gap: 10px; flex-wrap: wrap; }
+    .btnCheckout { min-height: 48px; font-size: 1rem; }
+}
+@media (max-width: 360px) {
+    .navBar .logo h1 { font-size: 1.2rem; }
+    .navBar .botoes button, .navBar .botLog button { padding-inline: 6px; }
+    .relatorioMobile .metricasMobile > div { width: 100%; }
+}

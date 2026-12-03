@@ -17,6 +17,7 @@
 	<link rel="stylesheet" href="<?= base_url('css/cadastroProduto.css') ?>">
 	<link rel="stylesheet" href="<?= base_url('css/editarProduto.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/acessibilidade.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/mobile.css') ?>?v=1" media="(max-width: 767px)">
 </head>
 
 <body class="paginaCadastroProduto modulo-inclusivo">
