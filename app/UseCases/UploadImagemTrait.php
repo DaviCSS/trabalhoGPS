@@ -43,13 +43,13 @@ trait UploadImagemTrait
 
     private function removerImagemAntiga(?string $imagemPath): void
     {
-        if (empty($imagemPath)) {
+        if (empty($imagemPath) || !str_starts_with($imagemPath, self::UPLOAD_DIR . '/')) {
             return;
         }
 
         $caminhoAbsoluto = FCPATH . $imagemPath;
 
-        if (is_file($caminhoAbsoluto)) {
+        if (is_file($caminhoAbsoluto) && realpath(dirname($caminhoAbsoluto)) === realpath(FCPATH . self::UPLOAD_DIR)) {
             unlink($caminhoAbsoluto);
         }
     }

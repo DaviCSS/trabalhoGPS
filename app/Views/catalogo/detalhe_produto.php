@@ -62,7 +62,7 @@
 			<div class="col-12 col-md-6">
 				<div class="rounded-4 overflow-hidden shadow-sm" style="background-color: #f8fcf8;">
 					<?php if ($produto->imagem_path): ?>
-					<img src="<?= base_url($produto->imagem_path) ?>" alt="<?= esc($produto->nome) ?>" class="img-fluid w-100" style="object-fit: cover; max-height: 500px;">
+					<img src="<?= esc(str_starts_with($produto->imagem_path, "http") ? $produto- onerror="this.onerror=null; this.src='<?= base_url('img/demonstracao/indisponivel.svg') ?>';">imagem_path : base_url($produto->imagem_path), "attr") ?>" alt="<?= esc($produto->nome) ?>" class="img-fluid w-100" style="object-fit: cover; max-height: 500px;">
 					<?php else: ?>
 					<div class="d-flex align-items-center justify-content-center" style="height: 400px;">
 						<span class="material-symbols-outlined text-oliva" style="font-size: 5rem;">photo_camera</span>
@@ -127,6 +127,7 @@
 	</main>
 
 	<footer class="footerBottom p-4 mt-auto bg-offwhite border-top border-fendi">
+        <p class="small mb-2"><a class="text-fendi" href="<?= base_url('img/demonstracao/creditos.html') ?>">Créditos das fotos de demonstração</a></p>
 		<p>Feito com <span class="material-symbols-outlined footerHeart text-vinho">favorite</span> por Crochettei © 2026</p>
 	</footer>
 

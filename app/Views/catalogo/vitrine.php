@@ -105,7 +105,7 @@
 						<img src="<?= $imgSrc ?>"
 							alt="<?= esc($produto->nome) ?>"
 							style="width:100%; height:200px; object-fit:cover; background-color:#f8f6f0;"
-							onerror="this.onerror=null; this.src='https://placehold.co/600x400/e2dcd5/2b1f1a?text=Foto+Indisponível';">
+							onerror="this.onerror=null; this.src='<?= base_url('img/demonstracao/indisponivel.svg') ?>';">
 						<?php else: ?>
 						<div class="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 80px; height: 80px;">
 							<span class="material-symbols-outlined text-vinho fs-1">styler</span>
@@ -144,6 +144,7 @@
 	</main>
 
 	<footer class="footerBottom p-4 mt-auto bg-offwhite border-top border-fendi">
+        <p class="small mb-2"><a class="text-fendi" href="<?= base_url('img/demonstracao/creditos.html') ?>">Créditos das fotos de demonstração</a></p>
 		<p>Feito com <span class="material-symbols-outlined footerHeart text-vinho">favorite</span> por Crochettei © 2026</p>
 	</footer>
 

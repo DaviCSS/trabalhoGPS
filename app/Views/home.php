@@ -78,7 +78,7 @@
 						<div class="carousel-item <?= $index === 0 ? 'active' : '' ?>">
 							<?php if ($p->imagem_path): ?>
 							<?php $imgSrc = str_starts_with($p->imagem_path, 'http') ? $p->imagem_path : base_url($p->imagem_path); ?>
-							<img src="<?= $imgSrc ?>" class="d-block w-100" style="height:400px; object-fit:cover; background-color: #f8f6f0;" alt="<?= esc($p->nome) ?>" onerror="this.onerror=null; this.src='https://placehold.co/600x400/e2dcd5/2b1f1a?text=Foto+Indisponível';">
+							<img src="<?= $imgSrc ?>" class="d-block w-100" style="height:400px; object-fit:cover; background-color: #f8f6f0;" alt="<?= esc($p->nome) ?>" onerror="this.onerror=null; this.src='<?= base_url('img/demonstracao/indisponivel.svg') ?>';">
 							<?php else: ?>
 							<div style="height:400px; background-color:#e2dcd5;" class="d-block w-100 d-flex align-items-center justify-content-center">
 								<span class="material-symbols-outlined text-vinho" style="font-size: 4rem;">styler</span>
@@ -253,6 +253,7 @@
 			</div>
 		</div>
 		<div class="footerBottom">
+        <p class="small mb-2"><a class="text-fendi" href="<?= base_url('img/demonstracao/creditos.html') ?>">Créditos das fotos de demonstração</a></p>
 			<p>Feito com <span class="material-symbols-outlined footerHeart">favorite</span> por Crochettei © 2026</p>
 		</div>
 	</footer>

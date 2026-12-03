@@ -116,5 +116,7 @@ class ProdutoSeeder extends Seeder
                 $produtoModel->insert($prod);
             }
         }
+
+        $this->call('FotosDemonstracaoSeeder');
     }
 }
