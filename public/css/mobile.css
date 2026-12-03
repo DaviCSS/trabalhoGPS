@@ -19,10 +19,27 @@
     .toast-container { max-width: 100%; padding: 12px !important; }
     .toast-container .toast { max-width: 100%; }
 
-    /* Início: texto separado da imagem, sem cortes. */
-    .homeHero { display: flex; flex-direction: column; background: #932121; box-shadow: none; }
-    .homeHero .heroImage { width: 100%; height: auto; max-height: 220px; object-fit: cover; }
-    .homeHero .heroTexto { position: static; transform: none; width: 100%; max-width: none; align-items: flex-start; text-align: left; padding: 22px 18px; gap: 10px; }
+    /* Início: no celular, apenas o fundo da marca e linhas decorativas. */
+    .homeHero {
+        display: block;
+        background-color: #932121;
+        background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M-15%205%20C%2065%2065%20135%20-12%20215%206%20S%20330%2045%20415%204%22%20fill%3D%22none%22%20stroke%3D%22%23fff7f1%22%20stroke-opacity%3D%22.8%22%20stroke-width%3D%221.4%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M-15%2027%20C%2050%20-8%2098%2050%20185%2018%20S%20300%20-6%20415%2032%22%20fill%3D%22none%22%20stroke%3D%22%23fff7f1%22%20stroke-opacity%3D%22.8%22%20stroke-width%3D%221.4%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E");
+        background-position: top center, bottom center;
+        background-repeat: no-repeat;
+        background-size: 100% 34px, 100% 34px;
+        box-shadow: none;
+    }
+    .homeHero .heroImage { display: none; }
+    .homeHero .heroTexto {
+        position: static;
+        transform: none;
+        width: 100%;
+        max-width: none;
+        align-items: flex-start;
+        text-align: left;
+        padding: 42px 18px;
+        gap: 10px;
+    }
     .homeHero .heroTexto h1 { font-size: 1.8rem; line-height: 1.2; text-shadow: none; }
     .homeHero .heroTexto p { font-size: 1rem; text-shadow: none; }
     .homeHero .badgeDestaque { font-size: .8rem; }
