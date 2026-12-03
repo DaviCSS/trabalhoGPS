@@ -71,7 +71,7 @@
 						<?= ($produto->estoque > 0) ? 'Disponível' : (in_array($produto->tipo, ['sob_encomenda', 'misto']) ? 'Sob Encomenda' : 'Esgotado') ?>
 					</div>
 					<?php if ($produto->imagem_path): ?>
-					<img src="<?= esc(str_starts_with($produto->imagem_path, "http") ? $produto- onerror="this.onerror=null; this.src='<?= base_url('img/demonstracao/indisponivel.svg') ?>';">imagem_path : base_url($produto->imagem_path), "attr") ?>" class="card-img-top imgProduto <?= ($produto->estoque <= 0 && $produto->tipo === 'pronta_entrega') ? 'imgEsgotado' : '' ?>" alt="<?= esc($produto->nome) ?>">
+					<img src="<?= esc(str_starts_with($produto->imagem_path, "http") ? $produto->imagem_path : base_url($produto->imagem_path), "attr") ?>" class="card-img-top imgProduto <?= ($produto->estoque <= 0 && $produto->tipo === 'pronta_entrega') ? 'imgEsgotado' : '' ?>" alt="<?= esc($produto->nome) ?>" onerror="this.onerror=null; this.src='<?= base_url('img/demonstracao/indisponivel.svg') ?>';">
 					<?php else: ?>
 					<div class="imgProduto d-flex align-items-center justify-content-center bg-light">
 						<span class="material-symbols-outlined" style="font-size:3rem; color:#b5a89e;">image</span>

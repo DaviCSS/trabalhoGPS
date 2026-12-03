@@ -76,7 +76,7 @@
 				<div class="carrinhoItemFoto">
 					<?php if ($item['imagem_path']): ?>
 					<?php $imgSrc = str_starts_with($item['imagem_path'], 'http') ? $item['imagem_path'] : base_url($item['imagem_path']); ?>
-					<img src="<?= $imgSrc ?>" alt="<?= esc($item['nome']) ? onerror="this.onerror=null; this.src='<?= base_url('img/demonstracao/indisponivel.svg') ?>';">" style="width:80px; height:80px; object-fit:cover; border-radius:8px;">
+					<img src="<?= $imgSrc ?>" alt="<?= esc($item['nome']) ?>" style="width:80px; height:80px; object-fit:cover; border-radius:8px;" onerror="this.onerror=null; this.src='<?= base_url('img/demonstracao/indisponivel.svg') ?>';">
 					<?php else: ?>
 					<div class="fotoPlaceholder">
 						<span class="material-symbols-outlined text-vinho" style="font-size: 2.5em;">styler</span>

@@ -65,7 +65,7 @@
 				</label>
 				<?php if ($produto->imagem_path): ?>
 				<div class="areaUpload uploadPreenchido">
-					<img src="<?= esc(str_starts_with($produto->imagem_path, "http") ? $produto- onerror="this.onerror=null; this.src='<?= base_url('img/demonstracao/indisponivel.svg') ?>';">imagem_path : base_url($produto->imagem_path), "attr") ?>" alt="<?= esc($produto->nome) ?>" class="img-preview">
+					<img src="<?= esc(str_starts_with($produto->imagem_path, "http") ? $produto->imagem_path : base_url($produto->imagem_path), "attr") ?>" alt="<?= esc($produto->nome) ?>" class="img-preview" onerror="this.onerror=null; this.src='<?= base_url('img/demonstracao/indisponivel.svg') ?>';">
 					<div class="overlayTrocarFoto">
 						<span class="material-symbols-outlined fs-2">cameraswitch</span>
 						<span>Trocar Foto</span>
